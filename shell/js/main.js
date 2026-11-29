@@ -17,7 +17,7 @@
 // floats in the dark studio as before.
 import { createHandheld } from './viewer.js?v=96';
 import { createStudio } from './studio.js?v=95';
-import { loadRoomAssets, buildRoom } from './room.js?v=145';
+import { loadRoomAssets, buildRoom } from './room.js?v=149';
 import { createIntroName, paintNavName } from './intro-name.js?v=106';
 import { sfx } from './sfx.js?v=95';
 import { createLinkViewer } from './link-viewer.js?v=97';
@@ -380,6 +380,7 @@ const ensureHandheld = () => handheldPromise ||= (async () => {
                 roomBtn.hidden = !on;
                 hint.classList.toggle('is-lit', !on);
             });
+            room.onOpenProject((id) => { enterDevice('psp'); send({ type: 'xmb-project', id }); });
             room.onPickPsp(() => enterDevice('psp'));     // the close-up's "pick up"
             window.ROOM = room;
         }

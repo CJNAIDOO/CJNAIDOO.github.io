@@ -57,17 +57,20 @@ export const ROOM = {
     // beside the textbooks, the code on a strip of tape across the cover. Click one to pull it
     // out; its card shows the module's project(s), and Previous / Next flip through them.
     modules: [
-        { code: 'PROG7312', projects: [
-            { title: 'Smart-X IoT Mesh', about: 'A WPF desktop app on a .NET API: it ingests sensor telemetry, runs device commands through my own queue, priority-queue and stack (with undo), and maps an ESP32 mesh with self-healing routes (BFS, Prim\'s MST, Dijkstra) and fast history queries from my own AVL tree.', link: null },
+        { code: 'PROG7312', project: 'smartx', projects: [
+            { title: 'Smart-X IoT Mesh', about: 'Programming 2B teaches advanced C# and the ideas behind it: recursion, generics, pointers and operator overloading, plus the data structures under most real software, from stacks and queues to trees and graphs.\n\nFor it I built Smart-X, a WPF desktop app on a .NET API that monitors an ESP32 sensor mesh. It runs device commands through my own queue, priority queue and stack with undo, and it finds self-healing routes through the mesh using BFS, Prim\'s algorithm and Dijkstra. History lookups are fast because I wrote my own AVL tree.', link: null },
         ] },
-        { code: 'PROG7314', projects: [
-            { title: 'Peak', about: 'An Android hiking companion: trails on Google Maps, favourites, and live GPS tracking of distance and elevation, on a Node.js / Express API with JWT auth and Firebase.', link: null },
+        { code: 'PROG7313', project: 'betterbudget', projects: [
+            { title: 'BetterBudget', about: 'Programming 3C introduces native Android development in Kotlin. It builds on the object-oriented programming from Java and C#, and you create several apps to learn the basics of building for Android.\n\nMy project was BetterBudget, a budget tracker. You log expenses with receipt photos, sort them into categories, set monthly goals and automate recurring payments, and everything syncs to Firebase. It began as a group project of four. I later rebuilt the data layer, fixed the outstanding bugs and redesigned the interface to feel more intuitive.', link: null },
         ] },
-        { code: 'INSY7314', projects: [
-            { title: 'HustleHub+', about: 'A freelance marketplace on the MERN stack, built secure from the start: strong-password rules, JWT sessions, input validation, rate limiting and a strict content security policy.', link: null },
+        { code: 'PROG7314', project: 'peak', projects: [
+            { title: 'Peak', about: 'Programming 3D takes Android development further with web services and JSON, external libraries such as geolocation and social media, databases and authentication, and finally publishing an app to the Play Store.\n\nFor it I built Peak with a teammate, an Android hiking companion. You explore trails on Google Maps, save favourites and track a hike live with GPS while it logs distance and elevation. It runs on a Node.js and Express API with JWT authentication and Firebase. My side was the API, Google sign-in, fingerprint login, notifications and hike recaps, and I also deployed the API and prepared the app for the Play Store.', link: null },
         ] },
-        { code: 'INSY7315', projects: [
-            { title: 'SAID Mobile Outreach App', about: 'For The Society for Animals in Distress: owners request visits, admins plan outreach days, and technicians record treatments in the field, even offline. I built the back end: the Express API, MongoDB, JWT and role-based access, CI/CD and Azure hosting.', link: 'https://theloopweb7315.z1.web.core.windows.net' },
+        { code: 'INSY7314', project: 'hustlehub', projects: [
+            { title: 'HustleHub+', about: 'This module is about building secure applications from the ground up. Security is part of every stage of development rather than an afterthought, and you work through secure API design, data protection, authentication and secure communication with DevSecOps practices.\n\nFor it I built HustleHub+, a freelance marketplace on the MERN stack. It enforces strong passwords, uses JWT sessions, validates every input, rate limits requests and sets a strict content security policy.', link: null },
+        ] },
+        { code: 'INSY7315', project: 'theloop', projects: [
+            { title: 'SAID Mobile Outreach App', about: 'This is the work-integrated learning module, where everything from your earlier modules comes together in one team project that solves a workplace-style problem.\n\nOur project was an app for The Society for Animals in Distress. Owners request visits, admins plan outreach days and technicians record treatments in the field, even offline. I led the group and built the back end, including the Express API, the MongoDB data model, JWT with role-based access, CI/CD and the Azure hosting.', link: 'https://theloopweb7315.z1.web.core.windows.net' },
         ] },
     ],
 
@@ -161,33 +164,33 @@ export const ROOM = {
 export const GUIDE = {
     name: 'MZALA',
     lines: {
-        welcome:   { text: 'Welcome to my room. Pick up the PSP on the desk or switch on the PS3. It’s the same portfolio either way.', voice: false },
-        nudge:     { text: 'Still looking around? Almost everything in here is clickable. The PSP and the PS3 are where my portfolio lives, though.', voice: false },
-        enterPsp:  { text: 'Use the arrow keys to move around, Enter to open something and Esc to go back.', voice: false },
-        enterPs3:  { text: 'Use the arrow keys to move around, Enter to open something and Esc to go back. You can also click straight on the screen.', voice: false },
+        welcome:   { text: 'Welcome to my room. Pick up the PSP on the desk or switch on the monitor.', voice: false },
+        nudge:     { text: 'Still looking around? Almost everything in here is clickable. The PSP and the PS3 are home to my portfolio though.', voice: false },
+        enterPsp:  { text: 'Use the arrow keys to move around, Enter to open something and Esc to go back, or use the PSP’s own controls.', voice: false },
+        enterPs3:  { text: 'Use the arrow keys to move around, Enter to open something and Esc to go back. You can also click items directly.', voice: false },
         backHome:  { text: 'Back in the room. Have a look around.', voice: false },
-        records:   { text: 'My playlists. Pick one and I’ll put it on.', voice: false },
-        crate:     { text: 'My albums. Flip through, pick one and I’ll put it on.', voice: false },
+        records:   { text: 'My favourite personal playlists. Pick one and I’ll put it on.', voice: false },
+        crate:     { text: 'My favourite albums. Flip through, pick one and I’ll put it on.', voice: false },
         needle:    { text: 'Needle’s down. Good choice.', voice: false },
         bowen:     { text: 'Mr. West Ham.', voice: false },
         ilifa:     { text: 'Ilifa is a game I’m helping build. You can play the demo in Games, on the PSP or the PS3.', voice: false },
-        tetris:    { text: 'I built this Tetris from scratch in C#. It’s playable in Games too.', voice: false },
+        tetris:    { text: 'I built this Tetris from scratch in C#. Give it a go under Games on the PSP or PS3.', voice: false },
         kalam:     { text: 'Dream, dream, dream.', voice: false },
         jozi:      { text: '011 to the world.', voice: false },
         // the tour: what he says when you click (and zoom in on) something
-        psp:       { text: 'My PSP. This whole portfolio runs on it. Click it again to pick it up.', voice: false },
-        ps3:       { text: 'My PS3. Click the monitor and the portfolio comes up on the big screen.', voice: false },
-        ds3:       { text: 'My DualShock 3. Pick it up and press START to play on the PS3.', voice: false },
-        team:      { text: 'My Marvel Rivals picks. Click a figure to hear about it, click again to pick it up.', voice: false },
-        games:     { text: 'My PS4 games. Click one to pull it out.', voice: false },
-        books:     { text: 'My books. Click one to pull it out.', voice: false },
+        psp:       { text: 'My PSP. This is where my portfolio runs. Click it again or press E to pick it up.', voice: false },
+        ps3:       { text: 'My PS3. Click the monitor to launch my portfolio on the PS3.', voice: false },
+        ds3:       { text: 'My DualShock 3. Pick it up and press START to browse my portfolio on the PS3.', voice: false },
+        team:      { text: 'My Marvel Rivals picks. Click a figure for a surprise!', voice: false },
+        games:     { text: 'My favourite PS4 games. It’s the last generation of console I owned before moving to PC. Click one to pull it out.', voice: false },
+        books:     { text: 'My favourite reads. Click one to pull it out.', voice: false },
         films:     { text: 'My favourite films. Click one to pull it out.', voice: false },
-        tv:        { text: 'That’s MZALA, my virtual presence in this room. I’ll point out what’s worth a look.', voice: false },
+        tv:        { text: 'This is my virtual presence in this room. I’ll help point out what’s worth a look.', voice: false },
     },
     // click MZALA himself and he either falls over or gets cross (a line from these at random)
     reactions: {
         fall: [
-            'Ow! Who builds a desk with no railing?',
+            'Eish, hope nobody saw that.',
             'I’m fine. I meant to do that.',
             'Eish, my circuits.',
             'Gravity: 1, MZALA: 0.',
@@ -201,7 +204,6 @@ export const GUIDE = {
         sus: [
             'Kinda sus.',
             'Emergency meeting. You. Now.',
-            'I saw you vent.',
         ],
     },
     idleSeconds: 25,     // say `nudge` after this long without a click in the room

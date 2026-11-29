@@ -23,11 +23,12 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { ROOM, GUIDE } from './room-config.js?v=110';
+import { ROOM, GUIDE } from './room-config.js?v=112';
 import { sfx } from './sfx.js?v=95';
 import { createInspector } from './inspect.js?v=97';
-import { BOOKS, FILMS, GAMES, LINKS, TEXTBOOKS } from './shelf-data.js?v=98';
+import { BOOKS, FILMS, GAMES, LINKS, TEXTBOOKS } from './shelf-data.js?v=99';
 import { FILM_BACKS } from './film-backs.js?v=1';
+import { BOOK_BACKS } from './book-backs.js?v=2';
 import { countsHTML, trophyListHTML } from './trophy-list.js?v=96';
 import { DISCS } from './records-data.js?v=95';
 
@@ -817,6 +818,42 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             g.restore();
         });
     };
+    // a book's back: the art behind a soft blur (shrunk and stretched back up, so it works in every browser), darkened,
+    // with the summary and the award (if any) on top. 516 x 792 = the paperback's 129 x 198 mm at 4 px a mm.
+    const bookBackTex = (b, art, mark) => {
+        const W = 516, H = 792, c = document.createElement('canvas'); c.width = W; c.height = H;
+        const g = c.getContext('2d'), bb = BOOK_BACKS[b.title] || {};
+        g.fillStyle = '#18181a'; g.fillRect(0, 0, W, H);
+        if (art) {
+            const want = W / H, have = art.width / art.height;
+            const [sx, sy, sw, sh] = have > want ? [(art.width - art.height * want) / 2, 0, art.height * want, art.height] : [0, (art.height - art.width / want) / 2, art.width, art.width / want];
+            const tiny = document.createElement('canvas'); tiny.width = 96; tiny.height = Math.round(96 / want);
+            const tg = tiny.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(art, sx, sy, sw, sh, 0, 0, tiny.width, tiny.height);
+            let lum = 0; { const d = tg.getImageData(0, 0, tiny.width, tiny.height).data; for (let i = 0; i < d.length; i += 4) lum += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; lum /= (d.length / 4) * 255; }
+            g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+            g.filter = 'blur(16px)';
+            if (g.filter === 'blur(16px)') g.drawImage(art, sx, sy, sw, sh, -30, -30, W + 60, H + 60);     // a real blur where the browser has one
+            else { g.filter = 'none'; const mid = document.createElement('canvas'); mid.width = 24; mid.height = Math.round(24 / want); const mg = mid.getContext('2d'); mg.imageSmoothingQuality = 'high'; mg.drawImage(tiny, 0, 0, mid.width, mid.height); g.drawImage(mid, 0, 0, W, H); }   // (Safari: shrink and stretch)
+            g.filter = 'none';
+            g.fillStyle = `rgba(8,8,10,${Math.min(0.72, 0.34 + lum * 0.5).toFixed(2)})`; g.fillRect(0, 0, W, H);   // light art gets darkened more, so the words always read
+        }
+        g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#f6f1e8';
+        g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 8;
+        g.font = '500 29px Georgia, "Times New Roman", serif';
+        const words = String(bb.blurb || b.about || '').split(' '), lines = []; let ln = '';
+        for (const w of words) { const t = ln ? ln + ' ' + w : w; if (g.measureText(t).width > W - 96 && ln) { lines.push(ln); ln = w; } else ln = t; }
+        if (ln) lines.push(ln);
+        const lh = 42, top = bb.award ? 92 : 150;
+        lines.slice(0, 9).forEach((l, i) => g.fillText(l, W / 2, top + i * lh));
+        if (bb.award) {
+            const [body, cat] = bb.award, y = H - 170;
+            if (mark) { const k = 62 / mark.height; g.drawImage(mark, W / 2 - mark.width * k / 2, y, mark.width * k, 62); }
+            g.font = '700 20px Geist, Arial, sans-serif'; g.letterSpacing = '3px'; g.fillText(body.toUpperCase(), W / 2, y + 76);
+            g.letterSpacing = '0px'; g.font = 'italic 400 24px Georgia, serif'; g.fillText(cat, W / 2, y + 106);
+        }
+        const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+        return tex;
+    };
     {
         const [y0] = rowY(ROWS[3]);
         const H = 0.198, D = 0.129, gap = 0.0015;                  // a B-format paperback
@@ -830,6 +867,10 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             m.position.set(x + t / 2, y0 + H / 2, frontZ - D / 2);       // spines flush with the shelf's front
             m.castShadow = m.receiveShadow = true;
             m.userData.shelfItem = { kind: 'book', i, color: bg };
+            m.name = 'bookCase';
+            const bb = BOOK_BACKS[b.title];
+            if (bb) Promise.all([bb.art ? loadImg(bb.art).catch(() => null) : null, bb.award ? loadImg('images/room/awards/sundance.png').catch(() => null) : null])
+                .then(([art, mark]) => { m.material[1] = new THREE.MeshStandardMaterial({ map: bookBackTex(b, art, mark), roughness: 0.6 }); });
             if (b.cover) loadImg(b.cover).then((im) => {
                 if (im.width < 10) return;                              // Open Library's 1x1 'no cover'
                 const old = spine.map;
@@ -2453,6 +2494,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             about.textContent = ps.map((p) => p.about).filter(Boolean).join('\n\n');
             const link = ps.find((p) => p.link)?.link;
             if (link) { a.href = link; a.textContent = 'Live ↗'; a.dataset.live = ''; } else a.removeAttribute('href');
+            const go = $r('.rec-card__go'); go.hidden = !item.project; go.textContent = 'Open project on the PSP';
         } else {
             // the trophies instead of a summary: by grade, then the full list (trophy-list.js)
             $r('.rec-card__kicker').textContent = '';
@@ -2687,11 +2729,10 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
         setFocused({ obj: row, pick: null });
         renderRec(); showRecCard(true);
         const item = shelfData(it.kind)[it.i];
-        if (it.kind === 'notebook') say({ text: `${item.code}. One of my modules this year.` });
-        else if (it.kind === 'textbook') say({ text: `${item.title}. One of my textbooks.` });
+        if (it.kind === 'notebook' || it.kind === 'textbook') { /* silent */ }
         else if (it.kind === 'film') { if (item.note) say({ text: item.note }); }                     // no "number 23 on my list" any more
         else if (it.kind === 'game') { if (item.key === 'gow') say({ text: item.trophies?.note || item.title }); }   // only God of War has something to say
-        else say({ text: item.note || ( item.status === 'read' ? (item.rating ? `I gave this one ${item.rating} out of 5.` : 'I’ve read this one.') : item.status === 'currently-reading' ? 'I’m reading this one right now.' : 'On my to-read list.') });
+        else say({ text: item.note || ( item.status === 'read' ? (item.rating ? `I gave this one ${item.rating} out of 5.` : 'I’ve read this one.') : item.status === 'currently-reading' ? 'I’m reading this one right now.' : 'On my TBR list.') });
         if (shelfBusy) return;
         shelfBusy = true;
         try {
@@ -2780,6 +2821,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             .catch(() => { if (recState.trophyList === i) box.innerHTML = '<p class="tl-in__loading">The trophy list couldn’t load just now.</p>'; });
     };
     $r('.rec-card__go').addEventListener('click', () => {
+        if (recState.mode === 'shelf' && recState.shelf?.kind === 'notebook') { const id = (ROOM.modules || [])[recState.shelf.i]?.project; if (id) openProject(id); return; }
         if (recState.mode === 'shelf' && recState.shelf?.kind === 'game') {
             const i = recState.shelf.i;
             if (recState.trophyList === i) hideTrophyList(); else showTrophyList(GAMES[i], i);
@@ -2840,7 +2882,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
     // the PSP (viewer.js handles its clicks; main.js asks here first): close-up, then pick it up
     const pspBox = new THREE.Mesh(new THREE.BoxGeometry(pspM.x, pspM.y, pspM.z), new THREE.MeshBasicMaterial({ visible: false }));
     pspBox.position.copy(pspSpot); pspBox.userData.noPick = true; world.add(pspBox);
-    let pickPsp = () => {};
+    let pickPsp = () => {}, openProject = () => {};
     handheld.onFrame(() => { if (handheld.mode !== 'focus' && focused) setFocused(null); showLogo(); });
     const clickPsp = () => {
         if (focused?.obj === pspBox && handheld.mode === 'focus') { setFocused(null); onFocus(false); return false; }   // second click: main.js picks it up
@@ -3344,6 +3386,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
         },
         openShelf: (k, i) => shelfCard.open(k, i),
         records: { wall: () => wallView(), album: (i) => albumView(i), play: (i) => putOn(i), player: () => playerView() },
+        bookBacks: () => { const out = []; world.traverse((m) => { if (m.name === 'bookCase' && m.material[1]?.map?.image?.toDataURL) out.push(m.material[1].map.image.toDataURL('image/jpeg', 0.85)); }); return out; },
         sleeves: () => { const out = []; world.traverse((m) => { if ((m.name === 'gameJacket' || m.name === 'filmJacket') && m.material.map?.image?.toDataURL) out.push(m.material.map.image.toDataURL('image/jpeg', 0.85)); }); return out; },
         uvSpan: (re) => { let o = null; world.traverse((m) => { if (!o && m.isMesh && new RegExp(re).test(m.name + '|' + (m.material?.name || ''))) o = m; }); if (!o) return null;
             const g = o.geometry, P = g.attributes.position, N = g.attributes.normal, U = g.attributes.uv, out = {};
@@ -3370,6 +3413,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
         showTeam: () => showTeam(),
         clickPsp,                                  // true: handled (a close-up); false: pick it up
         onPickPsp: (fn) => { pickPsp = fn; },
+        onOpenProject: (fn) => { openProject = fn; },     // a notebook's "Open project": the shell picks the PSP up there
         pickUp: (ms = 1400) => moveRoom(HELD, ms),
         putDown: (ms = 1400) => moveRoom(REST, ms),
         setTheme: () => {},                        // (the time of day decides now)

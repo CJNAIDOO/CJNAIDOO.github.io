@@ -104,6 +104,7 @@
         if (d.type === 'xmb-home') for (let i = 0; i < sections.length; i++) press('ArrowLeft')
         if (d.type === 'xmb-skip' && !menuReady) skipIntro()
         if (d.type === 'xmb-go') goSection(Number(d.index))
+        if (d.type === 'xmb-project') goProject(String(d.id))
         if (d.type === 'xmb-device') setControls(d.device)
         if (d.type === 'xmb-away') document.dispatchEvent(new CustomEvent('xmb:away', { detail: { away: !!d.away } }))     // zoomed out of the device (or back in)
         if (d.type === 'xmb-link' && /^https?:\/\//.test(d.url)) window.XMB_OPEN_LINK?.(d.url, d.label || '')
@@ -141,6 +142,14 @@
         if (document.body.classList.contains('folder-open')) f?.closeFolder()
         if (document.querySelector('.psn-compose:not([hidden])')) f?.closeCompose()
         if (focusSection(i)) { navSound.currentTime = 0; navSound.play() }
+    }
+    // open one project's row in My Projects (from a notebook in the room)
+    const goProject = (id) => {
+        const si = sections.findIndex((s) => s.classList.contains('projects'))
+        if (si < 0) return
+        goSection(si)
+        const rows = submenuItems(sections[si]), at = rows.findIndex((r) => r.dataset.id === id)
+        if (at >= 0) { focusedItem[si] = at; layoutSubmenu(si) }
     }
     let reported = -1
     document.addEventListener('xmb:focus', () => {
