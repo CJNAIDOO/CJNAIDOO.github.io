@@ -539,9 +539,9 @@ export const LINKS = {
 // Cam's textbooks, on the bottom shelf: spines out, each with its real cover (images/room/textbooks/,
 // from Open Library). Click one to pull it out, like the books above. `about`: Cam's summary (to come).
 export const TEXTBOOKS = [
-  { title: 'Java Programming', author: 'Joyce Farrell', edition: '10th edition', cover: 'images/room/textbooks/java.webp', bg: '#f1f1ee', ink: '#1d1d1f', accent: '#9bbf3a', t: 0.042, about: '' },
-  { title: 'Guide to Network Security Fundamentals', author: 'Mark Ciampa', edition: '7th edition', cover: 'images/room/textbooks/secplus.webp', bg: '#c8202b', ink: '#ffffff', accent: '#1b1b1b', t: 0.036, about: '' },
-  { title: 'Starting Out with C++', author: 'Tony Gaddis', edition: '9th edition · Global edition', cover: 'images/room/textbooks/cpp.webp', bg: '#f4f2ee', ink: '#e8541b', accent: '#c8202b', t: 0.046, about: '' },
-  { title: 'Operating Systems: Internals and Design Principles', author: 'William Stallings', edition: '9th edition', cover: null, bg: '#2e2e33', ink: '#f2efe8', accent: '#3fa7a0', t: 0.044, about: '' },
+  { title: 'Java Programming', author: 'Joyce Farrell', edition: '10th edition', cover: 'images/room/textbooks/java.webp', bg: '#0f1535', ink: '#ffffff', accent: '#f26b3a', t: 0.042, about: '' },
+  { title: 'Guide to Network Security Fundamentals', author: 'Mark Ciampa', edition: '7th edition', cover: 'images/room/textbooks/secplus.webp', bg: '#f9b91d', ink: '#0b4a82', accent: '#0b4a82', t: 0.036, about: '' },
+  { title: 'Starting Out with C++', author: 'Tony Gaddis', edition: '9th edition · Global edition', cover: 'images/room/textbooks/cpp.webp', bg: '#0a0a0a', ink: '#f2e22b', accent: '#f2e22b', t: 0.046, about: '' },
+  { title: 'Operating Systems: Internals and Design Principles', author: 'William Stallings', edition: '9th edition', cover: 'images/room/textbooks/os.webp', bg: '#f4f4f2', ink: '#111111', accent: '#00a0dd', t: 0.044, about: '' },
   { title: 'Architecture of Network Systems', author: 'Dimitrios Serpanos & Tilman Wolf', edition: '', cover: 'images/room/textbooks/network.webp', bg: '#13233a', ink: '#ffffff', accent: '#e8c23a', t: 0.034, about: '' },
 ];

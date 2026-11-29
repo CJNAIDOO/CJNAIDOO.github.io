@@ -100,7 +100,6 @@
             <p class="panel-summary">${esc(p.summary)}</p>
             ${p.stack?.length ? chips(p.stack) : ''}
             ${trophyList(p.trophies, false)}
-            ${p.video ? '<button type="button" class="panel-watch" data-video>&#9654;&ensp;Watch the demo video</button>' : ''}
         `, p.photo, p.logo)
     }
 
@@ -155,7 +154,7 @@
         o: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.6"/></svg>',
         t: '<svg viewBox="0 0 20 20"><path d="M10 5.2l5 8.6H5z"/></svg>',
     }
-    const prompt = (btn, text) => `<span class="prompt"><i class="glyph glyph-${btn}" aria-hidden="true">${GLYPH_SVG[btn]}</i>${esc(text)}</span>`
+    const prompt = (btn, text) => `<span class="prompt"${btn === 't' ? ' data-video role="button"' : ''}><i class="glyph glyph-${btn}" aria-hidden="true">${GLYPH_SVG[btn]}</i>${esc(text)}</span>`
 
     const actionLabels = { linkedin: 'Open LinkedIn', github: 'Open GitHub', email: 'Write a message' }
     const updatePrompts = () => {
@@ -326,7 +325,7 @@
     document.addEventListener('click', (e) => {
         const btn = e.target.closest?.('[data-video]')
         if (!btn) return
-        const p = C.projects[btn.closest('.submenu')?.dataset.id]
+        const p = C.projects[(btn.closest('.submenu') || currentRow())?.dataset.id]    // (the "Watch video" prompt is outside the row)
         if (p?.video) { e.stopPropagation(); openLink(p.video, { label: 'Demo video' }) }
     }, true)
 

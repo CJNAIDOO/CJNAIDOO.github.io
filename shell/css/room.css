@@ -1095,6 +1095,15 @@ body.rec-open .room-deck { opacity: 0 !important; pointer-events: none; }
 .mark__chrome-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #0b0b0d; }
 .mark__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(62% 46% at 50% 46%, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.22) 70%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 32%); transition: opacity 900ms ease-in; }
 .mark__chrome.is-leaving, .mark__veil.is-leaving { opacity: 0; }
+/* the studio spotlight (shell/js/intro-name.js): a soft light that follows the pointer, a pool of dark
+   floor, nothing that redraws, only transforms */
+.mark--spot .mark__chrome { background: radial-gradient(120% 90% at 50% 125%, #2a2a30 0, #050506 60%); }
+.mark__floor { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(rgba(22, 22, 26, 0), #16161a); }
+.mark__spot { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transition: transform 700ms cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+.mark__spot i { position: absolute; left: -45vmax; top: -45vmax; width: 90vmax; height: 90vmax; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0, rgba(255, 255, 255, 0.09) 24%, rgba(255, 255, 255, 0) 48%); }
+.mark__spot i.is-drifting { animation: spot-drift 14s ease-in-out infinite alternate; }
+@keyframes spot-drift { from { transform: translate3d(-14vw, -4vh, 0); } to { transform: translate3d(14vw, 6vh, 0); } }
+.mark--spot .mark__veil { background: radial-gradient(62% 46% at 50% 46%, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.1) 70%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 32%); }
 .mark--chrome .mark__role { color: #f1f3f7 !important; }
 .mark--chrome .mark__status { color: #c9cfda !important; }
 .mark--chrome .mark__load { background: rgba(255, 255, 255, 0.2) !important; }

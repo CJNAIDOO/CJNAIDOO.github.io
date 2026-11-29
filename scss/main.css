@@ -1068,6 +1068,7 @@ video.game-bg {
   pointer-events: none;
 }
 
+.prompt[data-video] { pointer-events: auto; cursor: pointer; }
 .prompt {
   display: inline-flex;
   align-items: center;

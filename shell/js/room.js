@@ -23,10 +23,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { ROOM, GUIDE } from './room-config.js?v=112';
+import { ROOM, GUIDE } from './room-config.js?v=113';
 import { sfx } from './sfx.js?v=95';
 import { createInspector } from './inspect.js?v=97';
-import { BOOKS, FILMS, GAMES, LINKS, TEXTBOOKS } from './shelf-data.js?v=99';
+import { BOOKS, FILMS, GAMES, LINKS, TEXTBOOKS } from './shelf-data.js?v=100';
 import { FILM_BACKS } from './film-backs.js?v=1';
 import { BOOK_BACKS } from './book-backs.js?v=2';
 import { countsHTML, trophyListHTML } from './trophy-list.js?v=96';
@@ -2488,7 +2488,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             about.textContent = item.about || ''; a.removeAttribute('href');
         } else if (kind === 'notebook') {
             const ps = item.projects || [];
-            $r('.rec-card__kicker').textContent = '2026 module';
+            $r('.rec-card__kicker').textContent = '2026';
             $r('.rec-card__title').textContent = item.code;
             $r('.rec-card__by').textContent = ps.map((p) => p.title).join('  ·  ') || 'Projects to come';
             about.textContent = ps.map((p) => p.about).filter(Boolean).join('\n\n');

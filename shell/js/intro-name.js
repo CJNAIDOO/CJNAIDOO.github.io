@@ -45,7 +45,27 @@ export function createIntroName(host, { reduced = false } = {}) {
     // thing instead, and so does a browser that can't play the video.
     let alive = true, chrome = null, vid = null;
     const live = () => { if (!chrome && alive) chrome = createLiquidChrome(bg, { color: '#ffffff', worker: true, sharedWorker: shared, workerTag: 'chrome', maxDevicePixelRatio: 1.5, pixelBudget: 1.3e6 }); };
-    if (new URLSearchParams(location.search).has('livechrome')) live();
+    // today: a dark studio with a soft spotlight that follows the pointer (and drifts on its own when
+    // it's still, or on a touch screen). It is only a CSS gradient moved by the compositor, so it costs
+    // the loading room nothing. ?chromevideo brings back the baked chrome and ?livechrome the shader.
+    const qs = new URLSearchParams(location.search);
+    let spotOff = null;
+    if (!qs.has('livechrome') && !qs.has('chromevideo')) {
+        host.classList.add('mark--spot');
+        const spot = document.createElement('div'); spot.className = 'mark__spot';
+        const glow = document.createElement('i'); spot.appendChild(glow);
+        const floor = document.createElement('div'); floor.className = 'mark__floor';
+        bg.append(floor, spot);
+        let idleT = 0;
+        const move = (e) => {
+            if (reduced) return;
+            glow.classList.remove('is-drifting'); clearTimeout(idleT); idleT = setTimeout(() => glow.classList.add('is-drifting'), 2600);
+            spot.style.transform = `translate3d(${(e.clientX - innerWidth / 2).toFixed(0)}px, ${(e.clientY - innerHeight * 0.46).toFixed(0)}px, 0)`;
+        };
+        addEventListener('pointermove', move, { passive: true });
+        if (!reduced) glow.classList.add('is-drifting');
+        spotOff = () => { removeEventListener('pointermove', move); clearTimeout(idleT); };
+    } else if (qs.has('livechrome')) live();
     else {
         vid = document.createElement('video');
         vid.className = 'mark__chrome-video';
@@ -158,7 +178,7 @@ export function createIntroName(host, { reduced = false } = {}) {
         alive = false;
         removeEventListener('resize', onResize);
         paint.destroy();
-        chrome?.destroy(); vid?.pause();
+        chrome?.destroy(); vid?.pause(); spotOff?.();
         setTimeout(() => shared?.terminate(), 100);
         wrap.remove(); bg.remove(); veil.remove(); hw?.post({ type: 'destroy' }); if (hw?.own) hw.worker.terminate(); graf.remove(); host.classList.remove('has-graf');
     };
