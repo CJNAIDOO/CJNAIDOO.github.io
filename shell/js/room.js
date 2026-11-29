@@ -23,7 +23,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { ROOM, GUIDE } from './room-config.js?v=113';
+import { ROOM, GUIDE } from './room-config.js?v=114';
 import { sfx } from './sfx.js?v=95';
 import { createInspector } from './inspect.js?v=97';
 import { BOOKS, FILMS, GAMES, LINKS, TEXTBOOKS } from './shelf-data.js?v=100';
@@ -2359,7 +2359,8 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
                 return;
             }
             focusOn(g, NORM, 1.12); setFocused({ obj: g, pick: null });
-            if (g.userData.pin?.href) guide.say({ text: 'Click the photo again to open the story behind it.' });
+            if (g.userData.pin?.say) guide.say({ text: g.userData.pin.say });
+            else if (g.userData.pin?.href) guide.say({ text: 'Click the photo again to open the story behind it.' });
         });
         pendingPins.forEach(registerPin); pendingPins.length = 0;
     }

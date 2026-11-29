@@ -36,7 +36,7 @@ export const ROOM = {
         { src: 'images/room/posters/spiderman.webp', wall: 'back', x: 2.24, y: 2.1, w: 0.47, rot: 0.02, tape: true, id: 'spiderman' },
         // small ones round Spider-Man and Bowen: a note under Spider-Man, the indentured
         // labourers arriving up high, Kalam over Mandela
-        { src: 'images/room/posters/authenticity.webp', wall: 'back', x: 2.26, y: 1.44, w: 0.22, rot: -0.02, tape: true, id: 'authenticity' },
+        { src: 'images/room/posters/authenticity.webp', wall: 'back', x: 2.26, y: 1.44, w: 0.22, rot: -0.02, id: 'authenticity' },
         { src: 'images/room/posters/indentured.webp', wall: 'back', x: 2.13, y: 2.93, w: 0.62, rot: -0.008, fm: true, id: 'indentured' },
         { src: 'images/room/posters/kalam.webp', wall: 'back', x: 1.13, y: 2.63, w: 0.3, rot: 0.012, fm: true, id: 'kalam' },
         // over the bookshelf: Mandela, and Bowen beside him (the ceiling slopes down above them)
@@ -81,7 +81,7 @@ export const ROOM = {
         { src: 'images/room/pins/ylc-2017.webp', href: 'https://saiia.org.za/wp-content/uploads/2018/08/Highlights_2017_Report.pdf', u: -0.84, v: 0.2, w: 0.4, rot: -0.07, pin: '#e6b422' },
         { src: 'images/room/pins/parents-1st-birthday.webp', u: -0.4, v: 0.17, w: 0.26, rot: 0.04, pin: '#b3202a' },
         { src: 'images/room/pins/said-expo.webp', u: 0.1, v: 0.21, w: 0.4, rot: -0.04, pin: '#2457d6' },
-        { src: 'images/room/pins/two-oceans.webp', u: 0.8, v: 0.2, w: 0.42, rot: 0.05, pin: '#e6b422' },
+        { src: 'images/room/pins/two-oceans.webp', u: 0.8, v: 0.2, w: 0.42, rot: 0.05, pin: '#e6b422', say: 'One of my biggest goals is to run the Two Oceans Marathon. I believe that you can achieve anything you put your mind to.' },
         // bottom row (the gap in the middle is for the school photo)
         { src: 'images/room/pins/results-day.webp', href: 'https://www.citizen.co.za/midrand-reporter/news-headlines/2020/01/08/midrand-high-school-celebrates-matricresults2019/', u: -0.78, v: -0.22, w: 0.36, rot: 0.05, pin: '#2457d6' },
         { src: 'images/room/pins/grandparents.webp', u: -0.28, v: -0.22, w: 0.38, rot: -0.05, pin: '#b3202a' },

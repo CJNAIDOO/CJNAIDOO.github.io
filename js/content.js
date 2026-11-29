@@ -212,7 +212,7 @@ const PORTFOLIO = {
             title: "Smart-X IoT Mesh",
             year: "2026",
             status: "Desktop app + API",
-            summary: "A WPF desktop app on a .NET 10 Minimal API for a growing facility's IoT sensors (hydroponic trays, irrigation valves, pumps). It ingests sensor telemetry, runs device commands with undo, and maps a 16-node ESP32 mesh with self-healing routes and fast historical queries. The queue, priority queue, stack, graph and AVL tree behind it are all hand-written, and a spanning tree keeps the mesh connected on about a third of the energy of using every link.",
+            summary: "A WPF desktop app on a .NET 10 API for a facility's IoT sensors. It runs device commands with undo and maps a 16-node ESP32 mesh with self-healing routes, using a queue, stack, graph and AVL tree I wrote by hand. A spanning tree keeps the mesh connected on about a third of the energy.",
             stack: ["C#", ".NET 10", "WPF", "Minimal API", "ESP32"],
             photo: "images/projects/smartx_bg.jpg?v=6",
             logo: "images/projects/smartx_logo_wide.png",
