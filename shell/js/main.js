@@ -204,6 +204,7 @@ $('brand').addEventListener('click', () => goSection(0));
 // docked caption on its own (phones show the PSP only).
 let liteBubble = null, liteTimer = null;
 const mzalaSays = (text) => {
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;   // no MZALA bubbles on phones and tablets
     if (room) { if (text) room.say({ text: String(text).slice(0, 600) }); else room.hush(); return; }
     clearTimeout(liteTimer);
     if (!liteBubble) {
@@ -456,7 +457,7 @@ const start = async () => {
     // "skip intro" stays for the disclaimer; it goes when the menu is up
     // (xmb-menu), or after a while as a fallback
     setTimeout(() => { skipBtn.hidden = true; }, 9000);
-    if (room) { room.closeOverlays(); setTimeout(() => room.say('enterPsp'), 1700); }
+    if (room) room.closeOverlays();          // (no controls hint on the PSP)
     await handheld.setMode('immersive', room ? 2000 : 1600);
 };
 
@@ -500,7 +501,6 @@ const enterDevice = async (dev) => {
     if (dev === 'psp') {
         room.pickUp();
         handheld.useScreen('psp');
-        setTimeout(() => room.say('enterPsp'), 1700);
         await handheld.setMode('immersive', 1800);
     } else {
         handheld.useScreen(room.monitorScreen);

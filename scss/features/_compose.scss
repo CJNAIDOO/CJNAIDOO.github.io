@@ -124,4 +124,6 @@
 
     &:hover{ background: rgba(255, 255, 255, 0.14); }
     &.is-primary{ background: rgba(255, 255, 255, 0.14); }
+
+    &:focus-visible, &:focus{ outline: none; border-color: rgba(255, 255, 255, 0.75); box-shadow: 0 0 0 2px rgba(120, 150, 255, 0.45); }
 }

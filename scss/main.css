@@ -1055,6 +1055,11 @@ video.game-bg {
 .psn-btn.is-primary {
   background: rgba(255, 255, 255, 0.14);
 }
+.psn-btn:focus, .psn-btn:focus-visible {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 0 2px rgba(120, 150, 255, 0.45);
+}
 
 .xmb-prompts {
   position: fixed;

@@ -158,7 +158,7 @@
 
     const actionLabels = { linkedin: 'Open LinkedIn', github: 'Open GitHub', email: 'Write a message' }
     const updatePrompts = () => {
-        if (compose.open) { prompts.innerHTML = prompt('o', 'Cancel'); return }
+        if (compose.open) { prompts.innerHTML = prompt('x', 'Send') + prompt('o', 'Cancel'); return }
         const id = currentRow()?.dataset.id
         const p = C.projects[id]
         const label = C.games?.[id]?.play ? (C.games[id].demo ? 'Play demo' : 'Play') : p ? (p.live ? 'Open live site' : p.repo ? 'View code' : '') : actionLabels[id]
@@ -283,7 +283,28 @@
         if (compose.open) {
             e.stopImmediatePropagation()           // keep arrows/typing inside the box
             if (e.key === 'Escape') { e.preventDefault(); closeCompose() }
-            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit() }
+            // Ctrl/Cmd+Enter on a keyboard, or the PSP's own ✕ button (the shell sends that as a
+            // synthetic Enter, not typed into a field), sends the message (✕ on Cancel cancels)
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || !e.isTrusted)) {
+                e.preventDefault()
+                if (!e.isTrusted && document.activeElement?.dataset?.act === 'cancel') closeCompose()
+                else form.requestSubmit()
+            }
+            // up / down move between the boxes (and on to Send and Cancel): always with the PSP's
+            // D-pad; with a keyboard, in a one-line box, or from the first / last line of the message
+            if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                const stops = [...form.querySelectorAll('#psn-name, #psn-email, #psn-subject, #psn-message, .psn-btn.is-primary, [data-act="cancel"]')]
+                const at = stops.indexOf(document.activeElement)
+                const up = e.key === 'ArrowUp'
+                const el = document.activeElement
+                const inMessage = el?.id === 'psn-message'
+                const edge = !inMessage || (up ? el.selectionStart === 0 : el.selectionEnd === el.value.length)
+                if (!e.isTrusted || edge) {
+                    e.preventDefault()
+                    const next = stops[Math.max(0, Math.min(stops.length - 1, at < 0 ? 0 : at + (up ? -1 : 1)))]
+                    next?.focus()
+                }
+            }
             return
         }
         if (typing) return
