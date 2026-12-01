@@ -27,7 +27,7 @@
     <meta name="twitter:image" content="https://cjnaidoo.github.io/images/og-image.jpg">
     <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Variable.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="fonts/InstrumentSerif-Italic.woff2" crossorigin>
-    <link rel="stylesheet" href="shell/css/shell.css?v=3">
+    <link rel="stylesheet" href="shell/css/shell.css?v=4">
     <link rel="stylesheet" href="shell/css/room.css?v=117">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <!-- Satoshi (a few labels in the room): loaded without holding up the first paint -->
@@ -125,9 +125,9 @@
     <dialog class="cv-viewer" id="cv-viewer" aria-label="Cameron's CV">
         <div class="cv-viewer__bar">
             <span class="cv-viewer__title">CV</span>
-            <a class="cv-viewer__act" href="cv/Cameron-Naidoo-CV.pdf" download="Cameron-Naidoo-CV.pdf">download</a>
-            <a class="cv-viewer__act" href="cv/Cameron-Naidoo-CV.pdf" target="_blank" rel="noopener">open in a new tab</a>
-            <form method="dialog"><button class="cv-viewer__act">close</button></form>
+            <a class="cv-viewer__act" href="cv/Cameron-Naidoo-CV.pdf" download="Cameron-Naidoo-CV.pdf" aria-label="Download the CV" title="Download"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+            <a class="cv-viewer__act" href="cv/Cameron-Naidoo-CV.pdf" target="_blank" rel="noopener" aria-label="Open the CV in a new tab" title="Open in a new tab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            <form method="dialog"><button class="cv-viewer__act" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button></form>
         </div>
         <iframe class="cv-viewer__doc" id="cv-doc" title="Cameron's CV" loading="lazy"></iframe>
     </dialog>
