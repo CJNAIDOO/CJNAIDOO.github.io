@@ -1148,11 +1148,16 @@ body[data-stage="room"] .sitenav__links button[aria-current="true"], body[data-s
 
 /* a plain CV link (index.html shows it once cv/Cameron-Naidoo-CV.pdf exists): same dark glass as the sound button,
    bottom-right so it stays clear of the sound and volume controls */
-.cv-link {
+.corner-links {
     position: fixed;
     right: calc(clamp(14px, 2.4vw, 26px) + env(safe-area-inset-right, 0px));
     bottom: calc(clamp(14px, 2.4vh, 26px) + env(safe-area-inset-bottom, 0px));
     z-index: 60;
+    display: flex;
+    gap: 10px;
+}
+body[data-stage="mark"] .corner-links { display: none; }
+.cv-link {
     display: inline-flex;
     align-items: center;
     min-height: 50px;
@@ -1170,6 +1175,7 @@ body[data-stage="room"] .sitenav__links button[aria-current="true"], body[data-s
 }
 .cv-link[hidden], body[data-stage="mark"] .cv-link { display: none; }
 .cv-link:hover { color: var(--night-ink); border-color: rgba(233, 232, 238, 0.35); }
+.credits-link { cursor: pointer; appearance: none; }
 .cv-link:focus-visible { outline: 2px solid var(--phosphor); outline-offset: 3px; }
 
 /* the deck's play button pulses when the browser blocked the record's autoplay: one click starts it */

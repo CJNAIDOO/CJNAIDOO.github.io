@@ -645,3 +645,4 @@ $('reboot').addEventListener('click', async () => {
     send({ type: 'xmb-start' });
 });
 $('credits-open').addEventListener('click', () => credits.showModal());
+$('credits-link').addEventListener('click', () => credits.showModal());   // the always-visible credits link, bottom right

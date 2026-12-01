@@ -28,7 +28,7 @@
     <link rel="preload" as="font" type="font/woff2" href="fonts/Geist-Variable.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="fonts/InstrumentSerif-Italic.woff2" crossorigin>
     <link rel="stylesheet" href="shell/css/shell.css">
-    <link rel="stylesheet" href="shell/css/room.css?v=115">
+    <link rel="stylesheet" href="shell/css/room.css?v=116">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <!-- Satoshi (a few labels in the room): loaded without holding up the first paint -->
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" media="print" onload="this.media='all'">
@@ -48,7 +48,7 @@
     <link rel="modulepreload" href="shell/js/room.js?v=153">
     <!-- act 1 runs on its own, straight away; main.js (three.js) follows -->
     <script defer src="shell/js/mark.js?v=95"></script>
-    <script type="module" src="shell/js/main.js?v=151"></script>
+    <script type="module" src="shell/js/main.js?v=152"></script>
 </head>
 <body data-stage="mark">
     <!-- act 2/3: the PSP (3D), with the XMB (xmb.html) on its screen -->
@@ -109,7 +109,10 @@
     <div class="vol" id="vol" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" hidden></div>
     <button class="sound-btn" id="sound-btn" type="button" aria-pressed="true" hidden>sound on</button>
     <!-- a plain CV for anyone who would rather not explore a 3D room: shows once cv/Cameron-Naidoo-CV.pdf is added -->
-    <a class="cv-link" id="cv-link" href="cv/Cameron-Naidoo-CV.pdf" target="_blank" rel="noopener" hidden>CV (PDF)</a>
+    <div class="corner-links">
+        <button class="cv-link credits-link" id="credits-link" type="button">Credits</button>
+        <a class="cv-link" id="cv-link" href="cv/Cameron-Naidoo-CV.pdf" target="_blank" rel="noopener" hidden>CV (PDF)</a>
+    </div>
     <script>fetch('cv/Cameron-Naidoo-CV.pdf', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('cv-link').hidden = false; }).catch(() => {});</script>
 
     <nav class="toolbar" id="toolbar" hidden aria-label="View controls">

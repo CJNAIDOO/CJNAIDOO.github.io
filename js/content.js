@@ -59,10 +59,10 @@ const PORTFOLIO = {
             location: "Waterfall, Gauteng",
             photo: "images/academics/emeris_bg.jpg",
             logo: "images/academics/emeris_logo.png",
-            summary: "Recently completed my BCAD degree, graduating with distinction in May 2027. My final-year projects include the SAID Mobile Outreach App, Peak, HustleHub+ and Smart-X IoT Mesh. I also built the first version of Ilifa at a campus game hackathon, and it has since grown into the full game.",
+            summary: "Recently completed my BCAD degree, graduating with distinction in May 2027. My final-year projects include the SAID Mobile Outreach App, Peak, HustleHub+ and Smart-X IoT Mesh. I also built the first version of Ilifa at the IAT Fusion Hackathon, and it has since grown into the full game.",
             trophies: [
                 { tier: "gold", title: "Top Achiever: First Year" },
-                { tier: "gold", title: "93% average" },
+                { tier: "gold", title: "24/24 distinctions" },
                 { tier: "gold", title: "Golden Key member" },
             ],
         },
