@@ -466,6 +466,7 @@ const viewSwitch = $('view-switch');
 const paintSwitch = () => viewSwitch.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === device)));
 const switchDevice = async (dev) => {
     if (phase !== 'site' || !room || !device || dev === device) return;
+    track('room/switch-' + (dev === 'psp' ? 'psp' : 'monitor'));
     if (device === 'psp') room.putDown();
     device = dev; body.dataset.device = dev; paintSwitch();
     document.activeElement?.blur?.();
@@ -476,6 +477,7 @@ viewSwitch.addEventListener('click', (e) => { const b = e.target.closest('button
 
 // in the room: into the portfolio on the PSP or the PS3, and back out
 const enterDevice = async (dev) => {
+    track('room/' + (dev === 'psp' ? 'psp' : 'monitor'));
     if (phase !== 'room' || !room) return;
     room.closeOverlays();
     showTip(null);
@@ -644,11 +646,15 @@ $('reboot').addEventListener('click', async () => {
     await xmbReady;
     send({ type: 'xmb-start' });
 });
-$('credits-open').addEventListener('click', () => credits.showModal());
-$('credits-link').addEventListener('click', () => credits.showModal());   // the always-visible credits link, bottom right
+// visitor stats: counts what people open (GoatCounter events; does nothing if it's blocked or not loaded yet)
+function track(name) { try { window.goatcounter?.count?.({ path: name, title: name, event: true }); } catch { /* stats never break the site */ } }
+window.cjTrack = track;   // the XMB (an iframe on the same site) reports through this
+$('credits-open').addEventListener('click', () => { track('credits'); credits.showModal(); });
+$('credits-link').addEventListener('click', () => { track('credits'); credits.showModal(); });   // the always-visible credits link, bottom right
 // the CV opens inside the portfolio where the browser can show a PDF in the page (desktops);
 // phones and tablets, which mostly can't, get the PDF on its own as before
 $('cv-link').addEventListener('click', (e) => {
+    track('cv-open');
     if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;
     e.preventDefault();
     const doc = $('cv-doc');

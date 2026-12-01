@@ -1,3 +1,6 @@
+// visitor stats: report to the room's counter when inside it, or to GoatCounter directly when the XMB is opened on its own
+function track(name) { try { if (window.parent !== window && window.parent.cjTrack) window.parent.cjTrack(name); else window.goatcounter?.count?.({ path: name, title: name, event: true }) } catch (e) { /* never break the XMB */ } }
+
 // ============================================================================
 // Extra XMB features, layered on top of script.js without changing it:
 //   - info overlays for My Academics, My Expertise, My Projects, Let's Connect
@@ -248,6 +251,7 @@
             })
             const out = await res.json().catch(() => ({}))
             if (!res.ok || out.success === false) throw new Error(out.message || res.statusText)
+            track('message-sent')
             statusEl.textContent = 'Message sent. Thanks, I’ll get back to you soon.'
             statusEl.className = 'psn-status is-ok'
             form.reset()
@@ -264,6 +268,7 @@
     const CONFIRM = new Set(['Enter'])
     const BACK = new Set(['Escape', 'Backspace'])
     const openProject = (p) => {
+        track('project/' + (p.id || p.title || 'unknown'))
         if (!p.live && !p.repo) { showToast('Link coming soon'); return }
         openTab(p.live || p.repo)
     }
