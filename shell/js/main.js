@@ -611,7 +611,7 @@ window.addEventListener('keyup', (e) => {
     if (phase === 'site' && FORWARD.has(e.key)) send({ type: 'xmb-keyup', key: e.key });
 });
 window.addEventListener('keydown', (e) => {
-    if (credits.open) return;
+    if (credits.open || $('cv-viewer').open) return;
     if (['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return;
     // Enter/Space on a menu button reached with Tab works the button
     const el = document.activeElement;
@@ -646,3 +646,12 @@ $('reboot').addEventListener('click', async () => {
 });
 $('credits-open').addEventListener('click', () => credits.showModal());
 $('credits-link').addEventListener('click', () => credits.showModal());   // the always-visible credits link, bottom right
+// the CV opens inside the portfolio where the browser can show a PDF in the page (desktops);
+// phones and tablets, which mostly can't, get the PDF on its own as before
+$('cv-link').addEventListener('click', (e) => {
+    if (matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+    e.preventDefault();
+    const doc = $('cv-doc');
+    if (!doc.src) doc.src = 'cv/Cameron-Naidoo-CV.pdf#view=FitH&toolbar=0&navpanes=0';
+    $('cv-viewer').showModal();
+});

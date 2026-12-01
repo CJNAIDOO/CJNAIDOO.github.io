@@ -517,7 +517,26 @@ body[data-stage="site"] .toolbar { top: calc(10px + env(safe-area-inset-top, 0px
 .credits h2 { margin: 0 0 12px; font-size: 1.4rem; font-weight: 500; letter-spacing: -0.035em; }
 .credits p { margin: 0 0 10px; color: var(--night-ink-2); }
 .credits a { color: var(--night-ink); }
-.credits form { margin: 16px 0 0; text-align: right; }
+.credits[open] { display: flex; flex-direction: column; max-height: min(86vh, 760px); overflow: hidden; }
+.credits h3 {
+    margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid rgba(233, 232, 238, 0.1);
+    color: var(--night-ink); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.credits__lead { color: var(--night-ink) !important; }
+/* the list scrolls inside the card, with a thin scrollbar in the site's colours (no grey system bar) */
+.credits__body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    margin-right: -14px; padding-right: 14px;
+    scrollbar-width: thin; scrollbar-color: rgba(233, 232, 238, 0.22) transparent;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+    padding-bottom: 18px;
+}
+.credits__body::-webkit-scrollbar { width: 6px; }
+.credits__body::-webkit-scrollbar-track { background: transparent; }
+.credits__body::-webkit-scrollbar-thumb { background: rgba(233, 232, 238, 0.22); border-radius: 999px; }
+.credits__body::-webkit-scrollbar-thumb:hover { background: rgba(233, 232, 238, 0.4); }
+.credits form { margin: 12px 0 0; text-align: right; flex: none; }
 .credits form button {
     border: 0; background: none; color: var(--night-ink-2); cursor: pointer;
     font: 500 0.6875rem/1 inherit; font-family: inherit; letter-spacing: 0.16em; text-transform: uppercase;
@@ -564,3 +583,21 @@ body[data-stage="site"] .toolbar { top: calc(10px + env(safe-area-inset-top, 0px
     .mark__name .ch { transition-duration: 1ms; transition-delay: 0ms; }
     .rotate-hint .phone { animation: none; }
 }
+
+/* ── the CV, inside the portfolio ─────────────────────────────────────── */
+.cv-viewer {
+    width: min(900px, 94vw); height: min(92vh, 1100px); padding: 0;
+    border: 1px solid rgba(233, 232, 238, 0.12); border-radius: 14px;
+    background: #0f0e12; color: var(--night-ink); overflow: hidden;
+}
+.cv-viewer[open] { display: flex; flex-direction: column; }
+.cv-viewer::backdrop { background: rgba(8, 8, 10, 0.6); backdrop-filter: blur(4px); }
+.cv-viewer__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px 10px 22px; border-bottom: 1px solid rgba(233, 232, 238, 0.1); }
+.cv-viewer__title { flex: 1; font-size: 1.1rem; font-weight: 500; letter-spacing: -0.02em; }
+.cv-viewer__bar form { margin: 0; }
+.cv-viewer__act {
+    border: 0; background: none; color: var(--night-ink-2); cursor: pointer; text-decoration: none;
+    font: 500 0.6875rem/1 inherit; font-family: inherit; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.6rem 0.6rem;
+}
+.cv-viewer__act:hover { color: var(--night-ink); }
+.cv-viewer__doc { flex: 1; width: 100%; border: 0; background: #2a2a2e; }
