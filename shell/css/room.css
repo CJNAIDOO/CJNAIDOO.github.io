@@ -1180,3 +1180,6 @@ body[data-stage="room"] .sitenav__links button[aria-current="true"], body[data-s
 @media (hover: none) and (pointer: coarse) {
     .mz-bubble { display: none !important; }
 }
+
+/* no role line under the name for now (the handwritten SVG still reads the old title) */
+.mark__graf { display: none !important; }

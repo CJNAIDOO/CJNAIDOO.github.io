@@ -14,7 +14,7 @@ const PORTFOLIO = {
     about: {
         label: "About me",
         name: "Cameron J. Naidoo",
-        tagline: "Full-Stack Software Developer",
+        tagline: "",
         location: "Johannesburg, South Africa", // TODO: check
         photo: "images/home/jhb_bg.jpg",
         // Shown on its own (no name or location: the site already says both).
