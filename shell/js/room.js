@@ -28,7 +28,7 @@ import { sfx } from './sfx.js?v=95';
 import { createInspector } from './inspect.js?v=97';
 import { BOOKS, FILMS, GAMES, LINKS, TEXTBOOKS } from './shelf-data.js?v=100';
 import { FILM_BACKS } from './film-backs.js?v=1';
-import { BOOK_BACKS } from './book-backs.js?v=2';
+import { BOOK_BACKS } from './book-backs.js?v=3';
 import { countsHTML, trophyListHTML } from './trophy-list.js?v=96';
 import { DISCS } from './records-data.js?v=95';
 
