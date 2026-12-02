@@ -1740,7 +1740,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             if (!dance.move || t - dance.t0 > dance.dur) {
                 const prev = dance.move;
                 do { dance.move = MOVES[Math.floor(Math.random() * MOVES.length)]; } while (dance.move === prev);
-                dance.t0 = t; dance.dur = 2600 + Math.random() * 2800; dance.home = dance.home || buddy.position.clone();
+                dance.t0 = t; dance.dur = 7000 + Math.random() * 6000; dance.home = dance.home || buddy.position.clone();
                 ({ spin: sfx.whoosh, hop: sfx.pop, shuffle: sfx.scratch, robot: sfx.beepboop, bop: () => sfx.chirp(2), pogo: sfx.pop, stomp: sfx.step, wiggle: () => sfx.chirp(1), twist: sfx.whoosh }[dance.move] || (() => {}))();
             }
             const k = (t - dance.t0) / dance.dur, B = robot.userData.baseScale ||= robot.scale.x;
@@ -1748,7 +1748,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             switch (dance.move) {
                 case 'bounce': bob = Math.abs(Math.sin(beat)) * 0.03; sq = 1 + Math.sin(beat * 2) * 0.06; break;
                 case 'sway': bob = Math.abs(Math.sin(beat)) * 0.012; sway = Math.sin(beat * 0.5) * 0.35; yaw += Math.sin(beat * 0.5) * 0.4; break;
-                case 'spin': bob = Math.abs(Math.sin(beat)) * 0.015; yaw += k < 0.5 ? (k / 0.5) * Math.PI * 4 : 0; break;     // two twirls, then pose
+                case 'spin': bob = Math.abs(Math.sin(beat)) * 0.015; yaw += Math.min(1, (t - dance.t0) / 2600) * Math.PI * 4; break;     // two twirls, then pose
                 case 'hop': bob = Math.max(0, Math.sin(beat * 0.5)) * 0.06; sq = bob > 0.04 ? 1.08 : 0.94; break;
                 case 'shuffle': dx = Math.sin(beat * 0.5) * 0.045; sway = Math.sin(beat) * 0.18; bob = Math.abs(Math.sin(beat)) * 0.01; break;
                 case 'bop': robot.rotation.z = Math.sin(beat * 2) * 0.12; bob = Math.abs(Math.sin(beat)) * 0.008; break;
@@ -1757,9 +1757,14 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
                 case 'pogo': bob = Math.abs(Math.sin(beat * 2)) * 0.05; sq = 1 + Math.cos(beat * 4) * 0.07; break;                                   // quick little hops, twice the tempo
                 case 'twist': yaw += Math.sin(beat) * 1.1; bob = Math.abs(Math.sin(beat)) * 0.012; sway = Math.sin(beat) * 0.15; break;               // twists left and right
                 case 'stomp': bob = Math.max(0, Math.sin(beat * 2)) * 0.035; sq = Math.sin(beat * 2) > 0.9 ? 0.86 : 1 + Math.max(0, Math.sin(beat * 2)) * 0.04; dx = (Math.floor(beat / Math.PI) % 2 ? 1 : -1) * 0.02; break;   // heavy on the beat
-                case 'headbang': robot.rotation.z = Math.sin(beat * 2) * 0.28 * (k < 0.85 ? 1 : 0.3); sq = 1 + Math.abs(Math.sin(beat * 2)) * 0.08; bob = Math.abs(Math.sin(beat * 2)) * 0.01; break;
+                case 'headbang': robot.rotation.z = Math.sin(beat * 2) * 0.28 ; sq = 1 + Math.abs(Math.sin(beat * 2)) * 0.08; bob = Math.abs(Math.sin(beat * 2)) * 0.01; break;
                 case 'robot': yaw += Math.round(Math.sin(beat * 0.5) * 2) * 0.35; bob = (Math.floor(beat / Math.PI) % 2) * 0.012; break;   // stiff steps
             }
+            // ease in and out of every move (a second each way) so they melt into one another instead of snapping
+            { const el = t - dance.t0, x = Math.max(0, Math.min(1, el / 1000, (dance.dur - el) / 1000)), env = x * x * (3 - 2 * x);
+              bob *= env; sway *= env; dx *= env; sq = 1 + (sq - 1) * env;
+              if (dance.move !== 'spin') yaw = faceYou + (yaw - faceYou) * env;
+              if (dance.move === 'bop' || dance.move === 'wiggle' || dance.move === 'headbang') robot.rotation.z *= env; }
             if (dance.move !== 'bop' && dance.move !== 'wiggle' && dance.move !== 'headbang') robot.rotation.z *= 0.8;
             buddy.rotation.y = dance.move === 'spin' || dance.move === 'robot' ? yaw : buddy.rotation.y;
             if (dance.move !== 'spin' && dance.move !== 'robot') turnTo(yaw, dt, 0.008);
@@ -3731,6 +3736,10 @@ function createOverlays(guide) {
     const kickPlay = () => {
         const tok = ++playTok;
         playBtn.classList.remove('is-nudge');
+        // a new song was just loaded, so whatever "playing" said about the last one no longer counts: Spotify's next
+        // update says whether this one really started. (Left true, the disc kept spinning on a paused player and the
+        // retry below thought it was already playing and never ran.)
+        setPlaying(false);
         const go = (n) => {
             if (tok !== playTok || !ctrl || stopped || playing) return;
             // the embed sometimes swallows play() and only wakes up after a pause then play (what a person does by
