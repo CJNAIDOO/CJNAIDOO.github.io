@@ -459,7 +459,7 @@ body.rec-open .room-deck { opacity: 0 !important; pointer-events: none; }
 .room-deck {
     position: fixed;
     right: calc(clamp(14px, 2.4vw, 26px) + env(safe-area-inset-right, 0px));
-    bottom: calc(clamp(14px, 2.4vh, 26px) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(clamp(14px, 2.4vh, 26px) + 76px + env(safe-area-inset-bottom, 0px));   /* above the Credits and CV buttons */
     z-index: 41;
     width: 318px;
     transform: translateY(16px);

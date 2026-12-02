@@ -1616,7 +1616,7 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
         const k = THREE.MathUtils.clamp(((pspSpot.x - ax) * dx + (pspSpot.z - az) * dz) / l2, 0, 1);
         return Math.hypot(ax + dx * k - pspSpot.x, az + dz * k - pspSpot.z) > PSP_R;
     };
-    const dance = { move: null, t0: 0, home: null, lastBeat: 0 };
+    const dance = { move: null, t0: 0, dur: 4000, home: null, lastBeat: 0 };
     // poked: he falls over (and gets back up) or gets cross (red eyes, a stomp, a shake)
     const react = { kind: null, t0: 0, said: false, thud: false, up: false, line: '' };
     const GREEN = new THREE.Color(0x39ff7a), RED = new THREE.Color(0xff2a2a);
@@ -1736,14 +1736,14 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
             // its own little sound: bounce, sway, spin, hop, shuffle, head-bop, the robot
             walk.state = 'idle'; walk.wait = 1500;
             const beat = t * 0.00314;                          // ~120 bpm (a bounce a beat)
-            const MOVES = ['bounce', 'sway', 'spin', 'hop', 'shuffle', 'bop', 'robot'];
-            if (!dance.move || t - dance.t0 > 4000) {
+            const MOVES = ['bounce', 'sway', 'spin', 'hop', 'shuffle', 'bop', 'robot', 'wiggle', 'slide', 'pogo', 'twist', 'stomp', 'headbang'];
+            if (!dance.move || t - dance.t0 > dance.dur) {
                 const prev = dance.move;
                 do { dance.move = MOVES[Math.floor(Math.random() * MOVES.length)]; } while (dance.move === prev);
-                dance.t0 = t; dance.home = dance.home || buddy.position.clone();
-                ({ spin: sfx.whoosh, hop: sfx.pop, shuffle: sfx.scratch, robot: sfx.beepboop, bop: () => sfx.chirp(2) }[dance.move] || (() => {}))();
+                dance.t0 = t; dance.dur = 2600 + Math.random() * 2800; dance.home = dance.home || buddy.position.clone();
+                ({ spin: sfx.whoosh, hop: sfx.pop, shuffle: sfx.scratch, robot: sfx.beepboop, bop: () => sfx.chirp(2), pogo: sfx.pop, stomp: sfx.step, wiggle: () => sfx.chirp(1), twist: sfx.whoosh }[dance.move] || (() => {}))();
             }
-            const k = (t - dance.t0) / 4000, B = robot.userData.baseScale ||= robot.scale.x;
+            const k = (t - dance.t0) / dance.dur, B = robot.userData.baseScale ||= robot.scale.x;
             let yaw = faceYou, sq = 1, dx = 0;
             switch (dance.move) {
                 case 'bounce': bob = Math.abs(Math.sin(beat)) * 0.03; sq = 1 + Math.sin(beat * 2) * 0.06; break;
@@ -1752,9 +1752,15 @@ export async function buildRoom(handheld, assets, { onPs3: onPs3Option } = {}) {
                 case 'hop': bob = Math.max(0, Math.sin(beat * 0.5)) * 0.06; sq = bob > 0.04 ? 1.08 : 0.94; break;
                 case 'shuffle': dx = Math.sin(beat * 0.5) * 0.045; sway = Math.sin(beat) * 0.18; bob = Math.abs(Math.sin(beat)) * 0.01; break;
                 case 'bop': robot.rotation.z = Math.sin(beat * 2) * 0.12; bob = Math.abs(Math.sin(beat)) * 0.008; break;
+                case 'wiggle': robot.rotation.z = Math.sin(beat * 4) * 0.22; sway = Math.sin(beat * 2) * 0.12; bob = Math.abs(Math.sin(beat * 2)) * 0.012; break;      // a fast shimmy
+                case 'slide': dx = Math.sin(beat * 0.5) * 0.09; sway = Math.cos(beat * 0.5) * 0.3; yaw += Math.cos(beat * 0.5) * 0.35; bob = Math.abs(Math.sin(beat)) * 0.01; break;   // glides side to side, leaning into it
+                case 'pogo': bob = Math.abs(Math.sin(beat * 2)) * 0.05; sq = 1 + Math.cos(beat * 4) * 0.07; break;                                   // quick little hops, twice the tempo
+                case 'twist': yaw += Math.sin(beat) * 1.1; bob = Math.abs(Math.sin(beat)) * 0.012; sway = Math.sin(beat) * 0.15; break;               // twists left and right
+                case 'stomp': bob = Math.max(0, Math.sin(beat * 2)) * 0.035; sq = Math.sin(beat * 2) > 0.9 ? 0.86 : 1 + Math.max(0, Math.sin(beat * 2)) * 0.04; dx = (Math.floor(beat / Math.PI) % 2 ? 1 : -1) * 0.02; break;   // heavy on the beat
+                case 'headbang': robot.rotation.z = Math.sin(beat * 2) * 0.28 * (k < 0.85 ? 1 : 0.3); sq = 1 + Math.abs(Math.sin(beat * 2)) * 0.08; bob = Math.abs(Math.sin(beat * 2)) * 0.01; break;
                 case 'robot': yaw += Math.round(Math.sin(beat * 0.5) * 2) * 0.35; bob = (Math.floor(beat / Math.PI) % 2) * 0.012; break;   // stiff steps
             }
-            if (dance.move !== 'bop') robot.rotation.z *= 0.8;
+            if (dance.move !== 'bop' && dance.move !== 'wiggle' && dance.move !== 'headbang') robot.rotation.z *= 0.8;
             buddy.rotation.y = dance.move === 'spin' || dance.move === 'robot' ? yaw : buddy.rotation.y;
             if (dance.move !== 'spin' && dance.move !== 'robot') turnTo(yaw, dt, 0.008);
             buddy.position.x = dance.home.x + dx;
@@ -3727,9 +3733,12 @@ function createOverlays(guide) {
         playBtn.classList.remove('is-nudge');
         const go = (n) => {
             if (tok !== playTok || !ctrl || stopped || playing) return;
-            ctrl.play();
-            if (n >= 5) { playBtn.classList.add('is-nudge'); return; }
-            setTimeout(() => go(n + 1), [400, 700, 1100, 1600, 2200][n]);
+            // the embed sometimes swallows play() and only wakes up after a pause then play (what a person does by
+            // hand), so from the third try on, do that. It stops as soon as the song is really playing.
+            if (n >= 2 && n % 2 === 0) { ctrl.pause(); setTimeout(() => { if (tok === playTok && !playing && !stopped) ctrl.play(); }, 250); }
+            else ctrl.play();
+            if (n >= 9) { playBtn.classList.add('is-nudge'); return; }
+            setTimeout(() => go(n + 1), [400, 700, 1100, 1600, 2200, 2200, 2500, 2500, 3000, 3000][n]);
         };
         go(0);
     };
